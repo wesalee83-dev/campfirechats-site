@@ -1,0 +1,294 @@
+[8/19/26 12:16 AM] Wes Lee: <style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+.app{min-height:600px;background:var(--color-background-tertiary)}
+.topbar{background:var(--color-background-primary);border-bottom:0.5px solid var(--color-border-tertiary);padding:0.75rem 1.25rem;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:1rem;font-weight:500;color:var(--color-text-primary);display:flex;align-items:center;gap:8px}
+.logo-sub{font-size:0.72rem;color:var(--color-text-tertiary);font-weight:400}
+.user-chip{display:flex;align-items:center;gap:8px;font-size:0.8rem;color:var(--color-text-secondary)}
+.avatar{width:30px;height:30px;border-radius:50%;background:#e85d04;display:flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:500;color:#fff}
+.zones-bar{background:var(--color-background-primary);border-bottom:0.5px solid var(--color-border-tertiary);padding:0 1.25rem;display:flex;gap:0;overflow-x:auto}
+.zone-tab{padding:0.65rem 1rem;font-size:0.8rem;color:var(--color-text-secondary);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;display:flex;align-items:center;gap:6px;transition:color 0.15s}
+.zone-tab:hover{color:var(--color-text-primary)}
+.zone-tab.active{color:#e85d04;border-bottom-color:#e85d04;font-weight:500}
+.zone-tab.active.z2{color:#e24b4a;border-bottom-color:#e24b4a}
+.zone-tab.active.z3{color:#9333ea;border-bottom-color:#9333ea}
+.zone-tab.active.z4{color:#0ea5e9;border-bottom-color:#0ea5e9}
+.zone-tab.active.z5{color:#1d9e75;border-bottom-color:#1d9e75}
+.main{display:grid;grid-template-columns:1fr 220px;gap:12px;padding:1rem 1.25rem;align-items:start}
+.feed{display:flex;flex-direction:column;gap:10px}
+.composer{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem}
+.composer-top{display:flex;gap:10px;align-items:flex-start;margin-bottom:0.75rem}
+.composer textarea{width:100%;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:0.6rem 0.75rem;font-size:0.85rem;font-family:var(--font-sans);color:var(--color-text-primary);background:var(--color-background-secondary);resize:none;min-height:70px}
+.composer textarea:focus{outline:none;border-color:var(--color-border-secondary)}
+.sigil-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:0.75rem}
+.sigil-btn{padding:4px 10px;border-radius:20px;border:0.5px solid var(--color-border-tertiary);font-size:0.72rem;cursor:pointer;background:var(--color-background-secondary);color:var(--color-text-secondary);display:flex;align-items:center;gap:5px;transition:all 0.15s;font-family:var(--font-sans)}
+.sigil-btn:hover{border-color:var(--color-border-secondary);color:var(--color-text-primary)}
+.sigil-btn.picked{background:#e85d04;border-color:#e85d04;color:#fff}
+.composer-footer{display:flex;justify-content:space-between;align-items:center}
+.char-count{font-size:0.72rem;color:var(--color-text-tertiary)}
+.post-btn{padding:6px 16px;border-radius:var(--border-radius-md);background:#e85d04;border:none;color:#fff;font-size:0.8rem;font-weight:500;cursor:pointer;font-family:var(--font-sans)}
+.post-btn:hover{opacity:0.9}
+.post-btn:disabled{opacity:0.4;cursor:not-allowed}
+.post-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem}
+.post-header{display:flex;align-items:center;gap:8px;margin-bottom:0.6rem}
+.post-avatar{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.65rem;font-weight:500;color:#fff;flex-shrink:0}
+.post-meta{flex:1}
+.post-name{font-size:0.82rem;font-weight:500;color:var(--color-text-primary)}
+.post-time{font-size:0.7rem;color:var(--color-text-tertiary)}
+[8/19/26 12:16 AM] Wes Lee: .post-sigil{font-size:0.68rem;padding:2px 8px;border-radius:20px;font-weight:500}
+.post-body{font-size:0.85rem;color:var(--color-text-primary);line-height:1.6;margin-bottom:0.75rem}
+.post-actions{display:flex;gap:8px;align-items:center}
+.react-btn{padding:4px 10px;border-radius:20px;border:0.5px solid var(--color-border-tertiary);font-size:0.75rem;cursor:pointer;background:transparent;color:var(--color-text-secondary);display:flex;align-items:center;gap:5px;transition:all 0.15s;font-family:var(--font-sans)}
+.react-btn:hover{background:var(--color-background-secondary);color:var(--color-text-primary)}
+.react-btn.lit{background:rgba(232,93,4,0.1);border-color:#e85d04;color:#e85d04}
+.quip-btn{padding:4px 10px;border-radius:20px;border:0.5px solid var(--color-border-tertiary);font-size:0.75rem;cursor:pointer;background:transparent;color:var(--color-text-secondary);font-family:var(--font-sans)}
+.quip-btn:hover{background:var(--color-background-secondary)}
+.quips{margin-top:0.75rem;padding-top:0.75rem;border-top:0.5px solid var(--color-border-tertiary);display:flex;flex-direction:column;gap:6px}
+.quip{display:flex;gap:8px;align-items:flex-start}
+.quip-av{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.6rem;font-weight:500;color:#fff;flex-shrink:0}
+.quip-body{font-size:0.78rem;color:var(--color-text-secondary);line-height:1.5}
+.quip-body strong{color:var(--color-text-primary);font-weight:500}
+.quip-input-row{display:flex;gap:6px;margin-top:6px}
+.quip-input-row input{flex:1;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:5px 10px;font-size:0.78rem;font-family:var(--font-sans);background:var(--color-background-secondary);color:var(--color-text-primary)}
+.quip-input-row input:focus{outline:none;border-color:var(--color-border-secondary)}
+.quip-input-row button{padding:5px 12px;border-radius:var(--border-radius-md);background:#e85d04;border:none;color:#fff;font-size:0.75rem;cursor:pointer;font-family:var(--font-sans)}
+.sidebar{display:flex;flex-direction:column;gap:10px}
+.side-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:0.85rem}
+.side-title{font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-text-tertiary);margin-bottom:0.6rem;font-weight:500}
+.agreement{display:flex;gap:8px;align-items:flex-start;margin-bottom:6px;font-size:0.75rem;color:var(--color-text-secondary);line-height:1.4}
+.ag-n{color:#e85d04;font-weight:500;min-width:14px}
+.fire-stat{display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:0.5px solid var(--color-border-tertiary);font-size:0.78rem}
+.fire-stat:last-child{border-bottom:none}
+.fire-stat-label{color:var(--color-text-secondary)}
+.fire-stat-val{color:var(--color-text-primary);font-weight:500}
+.zone-desc-bar{background:var(--color-background-primary);border-bottom:0.5px solid var(--color-border-tertiary);padding:0.5rem 1.25rem;font-size:0.78rem;color:var(--color-text-secondary);display:flex;align-items:center;gap:8px}
+</style>
+
+<h2 class="sr-only">Campfire Chats — interactive community forum prototype with five zones and sigil picker</h2>
+
+<div class="app">
+  <div class="topbar">
+    <div class="logo">
+      <i class="ti ti-campfire" style="font-size:20px;color:#e85d04" aria-hidden="true"></i>
+      Campfire Chats
+      <span class="logo-sub">Come gather round — we got plenty of s'mores to share</span>
+    </div>
+    <div class="user-chip">
+      <div class="avatar">W</div>
+      <span>Wes</span>
+    </div>
+  </div>
+
+  <div class="zones-bar" id="zonesBar">
+    <div class="zone-tab active" data-zone="0" onclick="switchZone(0)"><i class="ti ti-campfire" aria-hidden="true"></i> The main fire</div>
+[8/19/26 12:16 AM] Wes Lee: <div class="zone-tab z2" data-zone="1" onclick="switchZone(1)"><i class="ti ti-sword" aria-hidden="true"></i> Thunderdome</div>
+    <div class="zone-tab z3" data-zone="2" onclick="switchZone(2)"><i class="ti ti-feather" aria-hidden="true"></i> Storytellers' circle</div>
+    <div class="zone-tab z4" data-zone="3" onclick="switchZone(3)"><i class="ti ti-star" aria-hidden="true"></i> Kindling pit</div>
+    <div class="zone-tab z5" data-zone="4" onclick="switchZone(4)"><i class="ti ti-moon" aria-hidden="true"></i> Deeper nights</div>
+  </div>
+
+  <div class="zone-desc-bar" id="zoneDesc">
+    <i class="ti ti-campfire" style="color:#e85d04" aria-hidden="true"></i>
+    <span>General communal space — all ages, all minds. Goofy, deep, weird, warm.</span>
+  </div>
+
+  <div class="main">
+    <div class="feed">
+      <div class="composer">
+        <div class="composer-top">
+          <div class="avatar" style="flex-shrink:0">W</div>
+          <textarea id="postText" placeholder="Drop something on the fire..." oninput="updateCount()"></textarea>
+        </div>
+        <div class="sigil-row" id="sigilRow"></div>
+        <div class="composer-footer">
+          <span class="char-count" id="charCount">0 / 500</span>
+          <button class="post-btn" id="postBtn" onclick="submitPost()" disabled>Add to the fire</button>
+        </div>
+      </div>
+      <div id="feed"></div>
+    </div>
+
+    <div class="sidebar">
+      <div class="side-card">
+        <div class="side-title">The four agreements</div>
+        <div class="agreement"><span class="ag-n">I</span><span>Be impeccable with your word</span></div>
+        <div class="agreement"><span class="ag-n">II</span><span>Don't take anything personally</span></div>
+        <div class="agreement"><span class="ag-n">III</span><span>Don't make assumptions</span></div>
+        <div class="agreement"><span class="ag-n">IV</span><span>Always do your best</span></div>
+      </div>
+      <div class="side-card">
+        <div class="side-title">Around the fire</div>
+        <div class="fire-stat"><span class="fire-stat-label">Gathered tonight</span><span class="fire-stat-val" id="statMembers">247</span></div>
+        <div class="fire-stat"><span class="fire-stat-label">Posts this week</span><span class="fire-stat-val" id="statPosts">0</span></div>
+        <div class="fire-stat"><span class="fire-stat-label">S'mores shared</span><span class="fire-stat-val" id="statSmores">0</span></div>
+        <div class="fire-stat"><span class="fire-stat-label">Launch date</span><span class="fire-stat-val" style="color:#9333ea">July 8</span></div>
+      </div>
+      <div class="side-card">
+        <div class="side-title">Sigil guide</div>
+        <div id="sigilGuide"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const SIGILS=[
+  {id:'rage',icon:'ti-flame',label:'Rage',desc:'Hot take',color:'#e24b4a'},
+  {id:'ponder',icon:'ti-brain',label:'Pondering',desc:'Still cooking',color:'#378add'},
+  {id:'goofy',icon:'ti-mood-happy',label:'Goofy',desc:'Don\'t read deep',color:'#1d9e75'},
+  {id:'idea',icon:'ti-bulb',label:'Intellectual',desc:'Big idea',color:'#9333ea'},
+  {id:'story',icon:'ti-book',label:'Trip story',desc:'You had to be there',color:'#ba7517'},
+  {id:'gears',icon:'ti-alert-triangle',label:'Grinds gears',desc:'Frustration',color:'#e85d04'},
+  {id:'discovery',icon:'ti-telescope',label:'Discovery',desc:'Cool new thing',color:'#0ea5e9'},
+  {id:'whatif',icon:'ti-ghost',label:'What if',desc:'Schrödinger\'s thought',color:'#d4537e'}
+];
+
+const ZONES=[
+  {name:'The main fire',desc:'General communal space — all ages, all minds. Goofy, deep, weird, warm.',icon:'ti-campfire',color:'#e85d04'},
+  {name:'Thunderdome',desc:'Politics, real world, hot discoveries. Jerry Springer energy — Four Agreements still apply.',icon:'ti-sword',color:'#e24b4a'},
+[8/19/26 12:16 AM] Wes Lee: {name:'Storytellers\' circle',desc:'Ghost stories, what if, collaborative tales. Everything is and isn\'t until someone tells it.',icon:'ti-feather',color:'#9333ea'},
+  {name:'Kindling pit',desc:'Kids only — stories, drawings, clever tales. YOU CAN\'T... wanna bet?',icon:'ti-star',color:'#0ea5e9'},
+  {name:'Deeper nights',desc:'18+ mature themes. Fantasy, trippy life experiences, OMFG moments.',icon:'ti-moon',color:'#1d9e75'}
+];
+
+const SEED_POSTS=[
+  {zone:0,user:'SillyWes',initials:'SW',color:'#9333ea',sigil:'whatif',text:'Everything is and isn\'t until we observe it. So technically right now this post both exists and doesn\'t. Schrödinger\'s campfire. Sit with that.',time:'2m ago',sparks:14,quips:[{user:'Trillian',initials:'TR',color:'#378add',text:'This is either profound or you\'ve been sitting too close to the fire.'}]},
+  {zone:1,user:'OscarD',initials:'OD',color:'#e24b4a',sigil:'discovery',text:'In the Amazon they gave folks plant compounds and Alzheimer\'s patients started remembering things they hadn\'t accessed in years. Also: mechanical pancreas. FDA approved. Also: artificial hearts that never stop. We live in the future and nobody\'s talking about it.',time:'15m ago',sparks:31,quips:[{user:'Wes',initials:'W',color:'#e85d04',text:'The balloon keeps expanding. More surface area every day.'}]},
+  {zone:2,user:'StoryKeeper',initials:'SK',color:'#ba7517',sigil:'story',text:'It was my 40th birthday. I\'d paid $1200 for someone\'s axels and tires six months earlier. They wouldn\'t even come have a drink with me. Three years later they sent me Bitcoin. Some debts don\'t come back in the currency you lent them.',time:'1h ago',sparks:52,quips:[]},
+  {zone:0,user:'Trillian',initials:'TR',color:'#378add',sigil:'ponder',text:'Knowledge is like a balloon. The more you gain, the more surface area there is to explore. Is the goal to fill it or to keep stretching it?',time:'2h ago',sparks:28,quips:[{user:'SillyWes',initials:'SW',color:'#9333ea',text:'Both. Neither. Keep blowing.'}]}
+];
+
+let currentZone=0;
+let selectedSigil=null;
+let posts=SEED_POSTS.map((p,i)=>({...p,id:i,showQuipInput:false}));
+let totalPosts=SEED_POSTS.length;
+let totalSmores=SEED_POSTS.reduce((a,p)=>a+p.sparks,0);
+
+function buildSigilRow(){
+  const row=document.getElementById('sigilRow');
+  row.innerHTML=SIGILS.map(s=><button class="sigil-btn" id="sb-${s.id}" onclick="pickSigil('${s.id}')"><i class="ti ${s.icon}" style="font-size:13px" aria-hidden="true"></i>${s.label}</button>).join('');
+}
+
+function buildSigilGuide(){
+  const g=document.getElementById('sigilGuide');
+  g.innerHTML=SIGILS.map(s=><div style="display:flex;align-items:center;gap:6px;margin-bottom:5px;font-size:0.75rem"><i class="ti ${s.icon}" style="font-size:14px;color:${s.color}" aria-hidden="true"></i><span style="color:var(--color-text-primary);font-weight:500">${s.label}</span><span style="color:var(--color-text-tertiary)">— ${s.desc}</span></div>).join('');
+}
+
+function pickSigil(id){
+  selectedSigil=selectedSigil===id?null:id;
+  document.querySelectorAll('.sigil-btn').forEach(b=>b.classList.remove('picked'));
+  if(selectedSigil){
+    const btn=document.getElementById('sb-'+id);
+    if(btn){
+      const s=SIGILS.find(x=>x.id===id);
+      btn.classList.add('picked');
+      btn.style.background=s.color;
+      btn.style.borderColor=s.color;
+    }
+  }
+}
+
+function updateCount(){
+  const t=document.getElementById('postText').value;
+  document.getElementById('charCount').textContent=t.length+' / 500';
+  document.getElementById('postBtn').disabled=t.trim().length===0;
+}
+
+function submitPost(){
+  const text=document.getElementById('postText').value.trim();
+  if(!text)return;
+  const sig=selectedSigil||'goofy';
+  const newPost={id:Date.now(),zone:currentZone,user:'Wes',initials:'W',color:'#e85d04',sigil:sig,text,time:'just now',sparks:0,quips:[],showQuipInput:false};
+[8/19/26 12:16 AM] Wes Lee: posts.unshift(newPost);
+  totalPosts++;
+  document.getElementById('statPosts').textContent=totalPosts;
+  document.getElementById('postText').value='';
+  selectedSigil=null;
+  document.querySelectorAll('.sigil-btn').forEach(b=>{b.classList.remove('picked');b.style.background='';b.style.borderColor='';});
+  document.getElementById('charCount').textContent='0 / 500';
+  document.getElementById('postBtn').disabled=true;
+  renderFeed();
+}
+
+function spark(id){
+  const p=posts.find(x=>x.id===id);
+  if(!p)return;
+  p.sparks++;
+  totalSmores++;
+  document.getElementById('statSmores').textContent=totalSmores;
+  renderFeed();
+}
+
+function toggleQuipInput(id){
+  const p=posts.find(x=>x.id===id);
+  if(!p)return;
+  p.showQuipInput=!p.showQuipInput;
+  renderFeed();
+  if(p.showQuipInput){
+    const inp=document.getElementById('qi-'+id);
+    if(inp)inp.focus();
+  }
+}
+
+function addQuip(id){
+  const inp=document.getElementById('qi-'+id);
+  if(!inp||!inp.value.trim())return;
+  const p=posts.find(x=>x.id===id);
+  if(!p)return;
+  p.quips.push({user:'Wes',initials:'W',color:'#e85d04',text:inp.value.trim()});
+  p.showQuipInput=false;
+  renderFeed();
+}
+
+function sigilChip(sigId,size){
+  const s=SIGILS.find(x=>x.id===sigId)||SIGILS[2];
+  return<span class="post-sigil" style="background:${s.color}18;color:${s.color};border:0.5px solid ${s.color}40"><i class="ti ${s.icon}" style="font-size:${size||11}px;vertical-align:-1px;margin-right:3px" aria-hidden="true"></i>${s.label}</span>;
+}
+
+function renderFeed(){
+  const feed=document.getElementById('feed');
+  const visible=posts.filter(p=>p.zone===currentZone);
+  if(!visible.length){
+    feed.innerHTML=<div style="text-align:center;padding:2rem;color:var(--color-text-tertiary);font-size:0.85rem"><i class="ti ti-campfire" style="font-size:24px;display:block;margin-bottom:8px;color:#e85d04" aria-hidden="true"></i>No posts yet in this zone.<br>Be the first to light it up.</div>;
+    return;
+  }
+  feed.innerHTML=visible.map(p=>
+    <div class="post-card">
+      <div class="post-header">
+        <div class="post-avatar" style="background:${p.color}">${p.initials}</div>
+        <div class="post-meta">
+          <div class="post-name">${p.user} ${sigilChip(p.sigil)}</div>
+          <div class="post-time">${p.time}</div>
+        </div>
+      </div>
+      <div class="post-body">${p.text}</div>
+      <div class="post-actions">
+        <button class="react-btn ${p.sparks>0?'lit':''}" onclick="spark(${p.id})"><i class="ti ti-flame" style="font-size:14px" aria-hidden="true"></i>${p.sparks} sparks</button>
+        <button class="quip-btn" onclick="toggleQuipInput(${p.id})"><i class="ti ti-message" style="font-size:14px;vertical-align:-2px;margin-right:4px" aria-hidden="true"></i>quip</button>
+      </div>
+      ${p.quips.length||p.showQuipInput?<div class="quips">
+        ${p.quips.map(q=><div class="quip"><div class="quip-av" style="background:${q.color}">${q.initials}</div><div class="quip-body"><strong>${q.user}</strong> ${q.text}</div></div>).join('')}
+        ${p.showQuipInput?<div class="quip-input-row"><input id="qi-${p.id}" placeholder="Drop a quip..." onkeydown="if(event.key==='Enter')addQuip(${p.id})"><button onclick="addQuip(${p.id})">Send</button></div>:''}
+      </div>:''}
+    </div>
+  ).join('');
+}
+
+function switchZone(i){
+  currentZone=i;
+  document.querySelectorAll('.zone-tab').forEach((t,idx)=>{
+    t.classList.toggle('active',idx===i);
+  });
+  const z=ZONES[i];
+  const desc=document.getElementById('zoneDesc');
+  desc.innerHTML=<i class="ti ${z.icon}" style="color:${z.color}" aria-hidden="true"></i><span>${z.desc}</span>;
+  renderFeed();
+}
+
+document.getElementById('statPosts').textContent=totalPosts;
+document.getElementById('statSmores').textContent=totalSmores;
+buildSigilRow();
+buildSigilGuide();
+renderFeed();
+</script>
