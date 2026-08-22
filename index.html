@@ -1,3 +1,4 @@
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:var(--font-sans)}
@@ -36,7 +37,7 @@ body{font-family:var(--font-sans)}
 .post-meta{flex:1}
 .post-name{font-size:0.82rem;font-weight:500;color:var(--color-text-primary)}
 .post-time{font-size:0.7rem;color:var(--color-text-tertiary)}
-[8/19/26 12:16 AM] Wes Lee: .post-sigil{font-size:0.68rem;padding:2px 8px;border-radius:20px;font-weight:500}
+.post-sigil{font-size:0.68rem;padding:2px 8px;border-radius:20px;font-weight:500}
 .post-body{font-size:0.85rem;color:var(--color-text-primary);line-height:1.6;margin-bottom:0.75rem}
 .post-actions{display:flex;gap:8px;align-items:center}
 .react-btn{padding:4px 10px;border-radius:20px;border:0.5px solid var(--color-border-tertiary);font-size:0.75rem;cursor:pointer;background:transparent;color:var(--color-text-secondary);display:flex;align-items:center;gap:5px;transition:all 0.15s;font-family:var(--font-sans)}
@@ -82,7 +83,7 @@ body{font-family:var(--font-sans)}
 
   <div class="zones-bar" id="zonesBar">
     <div class="zone-tab active" data-zone="0" onclick="switchZone(0)"><i class="ti ti-campfire" aria-hidden="true"></i> The main fire</div>
-<div class="zone-tab z2" data-zone="1" onclick="switchZone(1)"><i class="ti ti-sword" aria-hidden="true"></i> Thunderdome</div>
+    <div class="zone-tab z2" data-zone="1" onclick="switchZone(1)"><i class="ti ti-sword" aria-hidden="true"></i> Thunderdome</div>
     <div class="zone-tab z3" data-zone="2" onclick="switchZone(2)"><i class="ti ti-feather" aria-hidden="true"></i> Storytellers' circle</div>
     <div class="zone-tab z4" data-zone="3" onclick="switchZone(3)"><i class="ti ti-star" aria-hidden="true"></i> Kindling pit</div>
     <div class="zone-tab z5" data-zone="4" onclick="switchZone(4)"><i class="ti ti-moon" aria-hidden="true"></i> Deeper nights</div>
@@ -147,7 +148,7 @@ const SIGILS=[
 const ZONES=[
   {name:'The main fire',desc:'General communal space — all ages, all minds. Goofy, deep, weird, warm.',icon:'ti-campfire',color:'#e85d04'},
   {name:'Thunderdome',desc:'Politics, real world, hot discoveries. Jerry Springer energy — Four Agreements still apply.',icon:'ti-sword',color:'#e24b4a'},
-[8/19/26 12:16 AM] Wes Lee: {name:'Storytellers\' circle',desc:'Ghost stories, what if, collaborative tales. Everything is and isn\'t until someone tells it.',icon:'ti-feather',color:'#9333ea'},
+  {name:'Storytellers\' circle',desc:'Ghost stories, what if, collaborative tales. Everything is and isn\'t until someone tells it.',icon:'ti-feather',color:'#9333ea'},
   {name:'Kindling pit',desc:'Kids only — stories, drawings, clever tales. YOU CAN\'T... wanna bet?',icon:'ti-star',color:'#0ea5e9'},
   {name:'Deeper nights',desc:'18+ mature themes. Fantasy, trippy life experiences, OMFG moments.',icon:'ti-moon',color:'#1d9e75'}
 ];
@@ -167,12 +168,12 @@ let totalSmores=SEED_POSTS.reduce((a,p)=>a+p.sparks,0);
 
 function buildSigilRow(){
   const row=document.getElementById('sigilRow');
-  row.innerHTML=SIGILS.map(s=><button class="sigil-btn" id="sb-${s.id}" onclick="pickSigil('${s.id}')"><i class="ti ${s.icon}" style="font-size:13px" aria-hidden="true"></i>${s.label}</button>).join('');
+  row.innerHTML=SIGILS.map(s=>`<button class="sigil-btn" id="sb-${s.id}" onclick="pickSigil('${s.id}')"><i class="ti ${s.icon}" style="font-size:13px" aria-hidden="true"></i>${s.label}</button>`).join('');
 }
 
 function buildSigilGuide(){
   const g=document.getElementById('sigilGuide');
-  g.innerHTML=SIGILS.map(s=><div style="display:flex;align-items:center;gap:6px;margin-bottom:5px;font-size:0.75rem"><i class="ti ${s.icon}" style="font-size:14px;color:${s.color}" aria-hidden="true"></i><span style="color:var(--color-text-primary);font-weight:500">${s.label}</span><span style="color:var(--color-text-tertiary)">— ${s.desc}</span></div>).join('');
+  g.innerHTML=SIGILS.map(s=>`<div style="display:flex;align-items:center;gap:6px;margin-bottom:5px;font-size:0.75rem"><i class="ti ${s.icon}" style="font-size:14px;color:${s.color}" aria-hidden="true"></i><span style="color:var(--color-text-primary);font-weight:500">${s.label}</span><span style="color:var(--color-text-tertiary)">— ${s.desc}</span></div>`).join('');
 }
 
 function pickSigil(id){
@@ -200,7 +201,7 @@ function submitPost(){
   if(!text)return;
   const sig=selectedSigil||'goofy';
   const newPost={id:Date.now(),zone:currentZone,user:'Wes',initials:'W',color:'#e85d04',sigil:sig,text,time:'just now',sparks:0,quips:[],showQuipInput:false};
-[8/19/26 12:16 AM] Wes Lee: posts.unshift(newPost);
+  posts.unshift(newPost);
   totalPosts++;
   document.getElementById('statPosts').textContent=totalPosts;
   document.getElementById('postText').value='';
@@ -243,17 +244,17 @@ function addQuip(id){
 
 function sigilChip(sigId,size){
   const s=SIGILS.find(x=>x.id===sigId)||SIGILS[2];
-  return<span class="post-sigil" style="background:${s.color}18;color:${s.color};border:0.5px solid ${s.color}40"><i class="ti ${s.icon}" style="font-size:${size||11}px;vertical-align:-1px;margin-right:3px" aria-hidden="true"></i>${s.label}</span>;
+  return`<span class="post-sigil" style="background:${s.color}18;color:${s.color};border:0.5px solid ${s.color}40"><i class="ti ${s.icon}" style="font-size:${size||11}px;vertical-align:-1px;margin-right:3px" aria-hidden="true"></i>${s.label}</span>`;
 }
 
 function renderFeed(){
   const feed=document.getElementById('feed');
   const visible=posts.filter(p=>p.zone===currentZone);
   if(!visible.length){
-    feed.innerHTML=<div style="text-align:center;padding:2rem;color:var(--color-text-tertiary);font-size:0.85rem"><i class="ti ti-campfire" style="font-size:24px;display:block;margin-bottom:8px;color:#e85d04" aria-hidden="true"></i>No posts yet in this zone.<br>Be the first to light it up.</div>;
+    feed.innerHTML=`<div style="text-align:center;padding:2rem;color:var(--color-text-tertiary);font-size:0.85rem"><i class="ti ti-campfire" style="font-size:24px;display:block;margin-bottom:8px;color:#e85d04" aria-hidden="true"></i>No posts yet in this zone.<br>Be the first to light it up.</div>`;
     return;
   }
-  feed.innerHTML=visible.map(p=>
+  feed.innerHTML=visible.map(p=>`
     <div class="post-card">
       <div class="post-header">
         <div class="post-avatar" style="background:${p.color}">${p.initials}</div>
@@ -267,12 +268,12 @@ function renderFeed(){
         <button class="react-btn ${p.sparks>0?'lit':''}" onclick="spark(${p.id})"><i class="ti ti-flame" style="font-size:14px" aria-hidden="true"></i>${p.sparks} sparks</button>
         <button class="quip-btn" onclick="toggleQuipInput(${p.id})"><i class="ti ti-message" style="font-size:14px;vertical-align:-2px;margin-right:4px" aria-hidden="true"></i>quip</button>
       </div>
-      ${p.quips.length||p.showQuipInput?<div class="quips">
-        ${p.quips.map(q=><div class="quip"><div class="quip-av" style="background:${q.color}">${q.initials}</div><div class="quip-body"><strong>${q.user}</strong> ${q.text}</div></div>).join('')}
-        ${p.showQuipInput?<div class="quip-input-row"><input id="qi-${p.id}" placeholder="Drop a quip..." onkeydown="if(event.key==='Enter')addQuip(${p.id})"><button onclick="addQuip(${p.id})">Send</button></div>:''}
-      </div>:''}
+      ${p.quips.length||p.showQuipInput?`<div class="quips">
+        ${p.quips.map(q=>`<div class="quip"><div class="quip-av" style="background:${q.color}">${q.initials}</div><div class="quip-body"><strong>${q.user}</strong> ${q.text}</div></div>`).join('')}
+        ${p.showQuipInput?`<div class="quip-input-row"><input id="qi-${p.id}" placeholder="Drop a quip..." onkeydown="if(event.key==='Enter')addQuip(${p.id})"><button onclick="addQuip(${p.id})">Send</button></div>`:''}
+      </div>`:''}
     </div>
-  ).join('');
+  `).join('');
 }
 
 function switchZone(i){
@@ -282,7 +283,7 @@ function switchZone(i){
   });
   const z=ZONES[i];
   const desc=document.getElementById('zoneDesc');
-  desc.innerHTML=<i class="ti ${z.icon}" style="color:${z.color}" aria-hidden="true"></i><span>${z.desc}</span>;
+  desc.innerHTML=`<i class="ti ${z.icon}" style="color:${z.color}" aria-hidden="true"></i><span>${z.desc}</span>`;
   renderFeed();
 }
 
