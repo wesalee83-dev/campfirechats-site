@@ -1,736 +1,504 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Campfire Chats</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Campfire Chats — gather, share, grow</title>
+<style>
+:root {
+  --ember:   #e85d04;
+  --amber:   #f59e0b;
+  --coal:    #0f0d0b;
+  --ash:     #1c1915;
+  --smoke:   #2e2a26;
+  --warm:    #a89070;
+  --text:    #e8ddd0;
+  --muted:   #7a6e62;
+  --radius:  6px;
+  --max:     680px;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --coal:  #1c1612;
+    --ash:   #f5ede3;
+    --smoke: #e8ddd0;
+    --text:  #1c1612;
+    --muted: #6b5e52;
+    color-scheme: light;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: var(--coal);
+  color: var(--text);
+  line-height: 1.6;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; }
+}
 
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="/favicon.png">
-  <link rel="apple-touch-icon" href="/favicon.png">
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0;
+  background: rgba(15,13,11,0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(232,93,4,0.15);
+  padding: 0.75rem 1.5rem;
+  display: flex; align-items: center; justify-content: space-between;
+  z-index: 10;
+}
+.nav-logo {
+  font-family: Georgia, serif;
+  font-size: 1rem; font-weight: normal;
+  color: var(--amber); letter-spacing: 0.02em;
+}
+.nav-logo span { color: var(--muted); font-size: 0.8rem; margin-left: 0.4em; }
+.nav-links { display: flex; gap: 1.5rem; }
+.nav-links a {
+  font-size: 0.82rem; color: var(--muted); text-decoration: none;
+  transition: color 0.15s;
+}
+.nav-links a:hover { color: var(--text); }
+.nav-join {
+  font-size: 0.82rem; padding: 6px 16px;
+  background: var(--ember); color: #fff;
+  border: none; border-radius: var(--radius);
+  cursor: pointer; font-family: inherit; text-decoration: none;
+}
+.nav-join:hover { opacity: 0.88; }
 
-  <!-- Open Graph -->
-  <meta property="og:title" content="Campfire Chats">
-  <meta property="og:description" content="Come gather round — we got plenty of s'mores to share">
-  <meta property="og:image" content="https://campfirechats.group/campfire-preview.jpg">
-  <meta property="og:url" content="https://campfirechats.group">
-  <meta property="og:type" content="website">
-  <meta name="twitter:card" content="summary_large_image">
+/* ── HERO ── */
+.hero {
+  max-width: var(--max); margin: 0 auto;
+  padding: 5rem 1.5rem 3rem;
+  text-align: left;
+}
+.fire-wrap {
+  font-family: monospace; font-size: 0.72rem;
+  color: var(--ember); line-height: 1.1;
+  margin-bottom: 2.5rem;
+  user-select: none; aria-hidden: true;
+}
+.fire-wrap .f2 { color: var(--amber); }
+.fire-wrap .f3 { color: #fcd34d; }
 
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
-  <style>
-    :root {
-      --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      --color-background-primary: rgba(22, 22, 28, 0.88);
-      --color-background-secondary: rgba(32, 32, 40, 0.9);
-      --color-background-tertiary: transparent;
-      --color-border-tertiary: rgba(255, 255, 255, 0.08);
-      --color-border-secondary: rgba(255, 255, 255, 0.18);
-      --color-text-primary: #f4f0e8;
-      --color-text-secondary: #c8bfb0;
-      --color-text-tertiary: #8a8174;
-      --border-radius-lg: 14px;
-      --border-radius-md: 10px;
-      --fire: #e85d04;
-      --fire-glow: rgba(232, 93, 4, 0.35);
-    }
+h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: normal; line-height: 1.2;
+  color: var(--text);
+  margin-bottom: 1rem; max-width: 24ch;
+}
+h1 em { font-style: normal; color: var(--amber); }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+.tagline {
+  font-size: 1rem; color: var(--warm);
+  max-width: 52ch; margin-bottom: 2rem; line-height: 1.7;
+}
+.hero-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.btn-primary {
+  padding: 10px 24px; background: var(--ember);
+  color: #fff; border: none; border-radius: var(--radius);
+  font-size: 0.9rem; cursor: pointer; font-family: inherit; text-decoration: none;
+  display: inline-block;
+}
+.btn-primary:hover { opacity: 0.88; }
+.btn-ghost {
+  padding: 10px 24px; background: transparent;
+  color: var(--warm); border: 1px solid var(--smoke);
+  border-radius: var(--radius); font-size: 0.9rem;
+  cursor: pointer; font-family: inherit; text-decoration: none;
+  display: inline-block; transition: border-color 0.15s, color 0.15s;
+}
+.btn-ghost:hover { border-color: var(--warm); color: var(--text); }
 
-    html, body {
-      min-height: 100%;
-      font-family: var(--font-sans);
-      color: var(--color-text-primary);
-      background: #0a0a0c;
-    }
+/* ── ZONES ── */
+.section { max-width: var(--max); margin: 0 auto; padding: 3rem 1.5rem; }
+.section-label {
+  font-size: 0.72rem; letter-spacing: 0.12em;
+  color: var(--muted); text-transform: uppercase;
+  margin-bottom: 1.25rem;
+}
+.zones { display: flex; flex-direction: column; gap: 0; }
+.zone {
+  display: flex; align-items: flex-start; gap: 1.25rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  text-decoration: none;
+  transition: background 0.1s;
+}
+.zone:first-child { border-top: 1px solid rgba(255,255,255,0.05); }
+.zone-ember {
+  width: 10px; height: 10px; border-radius: 50%;
+  flex-shrink: 0; margin-top: 5px;
+}
+.zone-body { flex: 1; }
+.zone-name {
+  font-family: Georgia, serif; font-size: 1rem;
+  color: var(--text); display: block; margin-bottom: 0.2rem;
+}
+.zone-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+.zone-count { font-size: 0.72rem; color: var(--muted); flex-shrink: 0; margin-top: 4px; }
 
-    /* Full-page campfire background */
-    body {
-      background-image:
-        linear-gradient(to bottom, rgba(6, 8, 14, 0.55) 0%, rgba(10, 10, 16, 0.72) 40%, rgba(8, 6, 12, 0.82) 100%),
-        url("campfire-bg.jpg");
-      background-size: cover;
-      background-position: center top;
-      background-attachment: fixed;
-      background-repeat: no-repeat;
-    }
+/* ── FOUR AGREEMENTS ── */
+.agreements { background: var(--ash); border-radius: 8px; padding: 2rem; }
+.agreements h2 {
+  font-family: Georgia, serif; font-weight: normal;
+  font-size: 1.2rem; color: var(--amber);
+  margin-bottom: 0.4rem;
+}
+.agreements .sub {
+  font-size: 0.8rem; color: var(--muted); margin-bottom: 1.5rem;
+}
+.agreement {
+  display: flex; gap: 1rem; margin-bottom: 1.1rem; align-items: flex-start;
+}
+.agreement:last-child { margin-bottom: 0; }
+.ag-num {
+  font-family: Georgia, serif; font-size: 1.5rem; line-height: 1;
+  color: var(--ember); flex-shrink: 0; width: 1.5rem;
+}
+.ag-body { flex: 1; }
+.ag-title { font-size: 0.9rem; color: var(--text); margin-bottom: 0.2rem; }
+.ag-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.5; }
 
-    .app {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
+/* ── SIGIL SYSTEM ── */
+.sigils-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 10px;
+}
+.sigil-card {
+  background: var(--ash); border-radius: var(--radius);
+  padding: 0.85rem; text-align: center;
+  border: 1px solid var(--smoke);
+}
+.sigil-icon { font-size: 1.5rem; margin-bottom: 0.4rem; }
+.sigil-name { font-size: 0.78rem; color: var(--text); display: block; }
+.sigil-how { font-size: 0.68rem; color: var(--muted); margin-top: 0.2rem; }
 
-    .topbar {
-      background: var(--color-background-primary);
-      border-bottom: 0.5px solid var(--color-border-tertiary);
-      padding: 0.75rem 1.25rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      backdrop-filter: blur(12px);
-      position: sticky;
-      top: 0;
-      z-index: 20;
-    }
+/* ── PREVIEW POSTS ── */
+.posts { display: flex; flex-direction: column; gap: 12px; }
+.post-card {
+  background: var(--ash); border-radius: var(--radius);
+  border: 1px solid var(--smoke); padding: 1rem;
+}
+.post-top { display: flex; gap: 10px; align-items: center; margin-bottom: 0.6rem; }
+.post-av {
+  width: 28px; height: 28px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.65rem; font-weight: 600; color: #fff; flex-shrink: 0;
+}
+.post-name { font-size: 0.82rem; color: var(--text); }
+.post-zone { font-size: 0.68rem; color: var(--muted); }
+.post-badge {
+  margin-left: auto; font-size: 0.65rem;
+  padding: 2px 8px; border-radius: 20px;
+  background: rgba(232,93,4,0.15); color: var(--ember);
+}
+.post-body { font-size: 0.85rem; color: var(--warm); line-height: 1.65; }
+.post-foot { display: flex; gap: 10px; margin-top: 0.75rem; }
+.post-react {
+  font-size: 0.72rem; color: var(--muted);
+  background: none; border: 1px solid var(--smoke);
+  border-radius: 20px; padding: 3px 10px; cursor: pointer;
+  font-family: inherit;
+}
+.post-react:hover { border-color: var(--warm); color: var(--text); }
 
-    .logo {
-      font-size: 1rem;
-      font-weight: 500;
-      color: var(--color-text-primary);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+/* ── CTA ── */
+.cta-block {
+  background: linear-gradient(135deg, var(--ash) 0%, rgba(232,93,4,0.08) 100%);
+  border: 1px solid rgba(232,93,4,0.2);
+  border-radius: 8px; padding: 2.5rem 2rem; text-align: center;
+}
+.cta-block h2 {
+  font-family: Georgia, serif; font-weight: normal;
+  font-size: 1.5rem; margin-bottom: 0.5rem; color: var(--text);
+}
+.cta-block p { font-size: 0.88rem; color: var(--muted); margin-bottom: 1.5rem; }
 
-    .logo-sub {
-      font-size: 0.72rem;
-      color: var(--color-text-tertiary);
-      font-weight: 400;
-    }
+/* ── FOOTER ── */
+footer {
+  border-top: 1px solid var(--smoke);
+  padding: 1.5rem; text-align: center;
+  font-size: 0.72rem; color: var(--muted);
+  max-width: var(--max); margin: 0 auto;
+}
+footer a { color: var(--muted); text-decoration: none; }
+footer a:hover { color: var(--warm); }
 
-    .user-chip {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.8rem;
-      color: var(--color-text-secondary);
-      flex-shrink: 0;
-    }
+/* ── FIRE ANIMATION ── */
+@keyframes flicker {
+  0%,100%  { opacity: 1;   transform: scaleX(1) skewX(0deg); }
+  25%      { opacity: 0.9; transform: scaleX(0.98) skewX(-1deg); }
+  50%      { opacity: 1;   transform: scaleX(1.01) skewX(1deg); }
+  75%      { opacity: 0.95;transform: scaleX(0.99) skewX(-0.5deg); }
+}
+.fire-wrap { animation: flicker 2.8s ease-in-out infinite; }
 
-    .avatar {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: var(--fire);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.7rem;
-      font-weight: 500;
-      color: #fff;
-      box-shadow: 0 0 12px var(--fire-glow);
-    }
-
-    .zones-bar {
-      background: var(--color-background-primary);
-      border-bottom: 0.5px solid var(--color-border-tertiary);
-      padding: 0 1.25rem;
-      display: flex;
-      gap: 0;
-      overflow-x: auto;
-      backdrop-filter: blur(12px);
-      scrollbar-width: none;
-    }
-    .zones-bar::-webkit-scrollbar { display: none; }
-
-    .zone-tab {
-      padding: 0.65rem 1rem;
-      font-size: 0.8rem;
-      color: var(--color-text-secondary);
-      cursor: pointer;
-      border-bottom: 2px solid transparent;
-      white-space: nowrap;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      transition: color 0.15s, border-color 0.15s;
-    }
-    .zone-tab:hover { color: var(--color-text-primary); }
-    .zone-tab.active { color: var(--fire); border-bottom-color: var(--fire); font-weight: 500; }
-    .zone-tab.active.z2 { color: #e24b4a; border-bottom-color: #e24b4a; }
-    .zone-tab.active.z3 { color: #9333ea; border-bottom-color: #9333ea; }
-    .zone-tab.active.z4 { color: #0ea5e9; border-bottom-color: #0ea5e9; }
-    .zone-tab.active.z5 { color: #1d9e75; border-bottom-color: #1d9e75; }
-
-    .zone-desc-bar {
-      background: var(--color-background-primary);
-      border-bottom: 0.5px solid var(--color-border-tertiary);
-      padding: 0.5rem 1.25rem;
-      font-size: 0.78rem;
-      color: var(--color-text-secondary);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      backdrop-filter: blur(12px);
-    }
-
-    .main {
-      display: grid;
-      grid-template-columns: 1fr 240px;
-      gap: 14px;
-      padding: 1rem 1.25rem 2rem;
-      align-items: start;
-      flex: 1;
-      max-width: 1100px;
-      width: 100%;
-      margin: 0 auto;
-    }
-
-    .feed {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      min-width: 0;
-    }
-
-    .composer,
-    .post-card,
-    .side-card {
-      background: var(--color-background-primary);
-      border: 0.5px solid var(--color-border-tertiary);
-      border-radius: var(--border-radius-lg);
-      backdrop-filter: blur(14px);
-      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.25);
-    }
-
-    .composer { padding: 1rem; }
-    .composer-top {
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
-      margin-bottom: 0.75rem;
-    }
-    .composer textarea {
-      width: 100%;
-      border: 0.5px solid var(--color-border-tertiary);
-      border-radius: var(--border-radius-md);
-      padding: 0.6rem 0.75rem;
-      font-size: 0.85rem;
-      font-family: var(--font-sans);
-      color: var(--color-text-primary);
-      background: var(--color-background-secondary);
-      resize: none;
-      min-height: 70px;
-    }
-    .composer textarea:focus {
-      outline: none;
-      border-color: var(--fire);
-      box-shadow: 0 0 0 2px var(--fire-glow);
-    }
-    .composer textarea::placeholder { color: var(--color-text-tertiary); }
-
-    .sigil-row {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-bottom: 0.75rem;
-    }
-    .sigil-btn {
-      padding: 4px 10px;
-      border-radius: 20px;
-      border: 0.5px solid var(--color-border-tertiary);
-      font-size: 0.72rem;
-      cursor: pointer;
-      background: var(--color-background-secondary);
-      color: var(--color-text-secondary);
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      transition: all 0.15s;
-      font-family: var(--font-sans);
-    }
-    .sigil-btn:hover {
-      border-color: var(--color-border-secondary);
-      color: var(--color-text-primary);
-    }
-    .sigil-btn.picked {
-      background: var(--fire);
-      border-color: var(--fire);
-      color: #fff;
-      box-shadow: 0 0 10px var(--fire-glow);
-    }
-
-    .composer-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .char-count { font-size: 0.72rem; color: var(--color-text-tertiary); }
-    .post-btn {
-      padding: 6px 16px;
-      border-radius: var(--border-radius-md);
-      background: var(--fire);
-      border: none;
-      color: #fff;
-      font-size: 0.8rem;
-      font-weight: 500;
-      cursor: pointer;
-      font-family: var(--font-sans);
-      box-shadow: 0 2px 12px var(--fire-glow);
-    }
-    .post-btn:hover { opacity: 0.92; }
-    .post-btn:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; }
-
-    .post-card { padding: 1rem; }
-    .post-header {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 0.6rem;
-    }
-    .post-avatar {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.65rem;
-      font-weight: 500;
-      color: #fff;
-      flex-shrink: 0;
-    }
-    .post-meta { flex: 1; min-width: 0; }
-    .post-name {
-      font-size: 0.82rem;
-      font-weight: 500;
-      color: var(--color-text-primary);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .post-time { font-size: 0.7rem; color: var(--color-text-tertiary); }
-    .post-body {
-      font-size: 0.85rem;
-      color: var(--color-text-primary);
-      line-height: 1.6;
-      margin-bottom: 0.75rem;
-      word-break: break-word;
-    }
-    .post-actions {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .react-btn, .quip-btn {
-      padding: 4px 10px;
-      border-radius: 20px;
-      border: 0.5px solid var(--color-border-tertiary);
-      font-size: 0.75rem;
-      cursor: pointer;
-      background: transparent;
-      color: var(--color-text-secondary);
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      transition: all 0.15s;
-      font-family: var(--font-sans);
-    }
-    .react-btn:hover, .quip-btn:hover {
-      background: var(--color-background-secondary);
-      color: var(--color-text-primary);
-    }
-    .react-btn.lit {
-      background: rgba(232, 93, 4, 0.15);
-      border-color: var(--fire);
-      color: var(--fire);
-    }
-
-    .quips {
-      margin-top: 0.75rem;
-      padding-top: 0.75rem;
-      border-top: 0.5px solid var(--color-border-tertiary);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .quip {
-      display: flex;
-      gap: 8px;
-      align-items: flex-start;
-    }
-    .quip-av {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.6rem;
-      font-weight: 500;
-      color: #fff;
-      flex-shrink: 0;
-    }
-    .quip-body {
-      font-size: 0.78rem;
-      color: var(--color-text-secondary);
-      line-height: 1.5;
-    }
-    .quip-body strong {
-      color: var(--color-text-primary);
-      font-weight: 500;
-    }
-    .quip-input-row {
-      display: flex;
-      gap: 6px;
-      margin-top: 6px;
-    }
-    .quip-input-row input {
-      flex: 1;
-      border: 0.5px solid var(--color-border-tertiary);
-      border-radius: var(--border-radius-md);
-      padding: 5px 10px;
-      font-size: 0.78rem;
-      font-family: var(--font-sans);
-      background: var(--color-background-secondary);
-      color: var(--color-text-primary);
-    }
-    .quip-input-row input:focus {
-      outline: none;
-      border-color: var(--fire);
-    }
-    .quip-input-row button {
-      padding: 5px 12px;
-      border-radius: var(--border-radius-md);
-      background: var(--fire);
-      border: none;
-      color: #fff;
-      font-size: 0.75rem;
-      cursor: pointer;
-      font-family: var(--font-sans);
-    }
-
-    .sidebar {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      position: sticky;
-      top: 72px;
-    }
-    .side-card { padding: 0.85rem; }
-    .side-title {
-      font-size: 0.72rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--color-text-tertiary);
-      margin-bottom: 0.6rem;
-      font-weight: 500;
-    }
-    .agreement {
-      display: flex;
-      gap: 8px;
-      align-items: flex-start;
-      margin-bottom: 6px;
-      font-size: 0.75rem;
-      color: var(--color-text-secondary);
-      line-height: 1.4;
-    }
-    .ag-n {
-      color: var(--fire);
-      font-weight: 500;
-      min-width: 14px;
-    }
-    .fire-stat {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 4px 0;
-      border-bottom: 0.5px solid var(--color-border-tertiary);
-      font-size: 0.78rem;
-    }
-    .fire-stat:last-child { border-bottom: none; }
-    .fire-stat-label { color: var(--color-text-secondary); }
-    .fire-stat-val { color: var(--color-text-primary); font-weight: 500; }
-
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 2.5rem 1rem;
-      color: var(--color-text-tertiary);
-      font-size: 0.85rem;
-      background: var(--color-background-primary);
-      border: 0.5px solid var(--color-border-tertiary);
-      border-radius: var(--border-radius-lg);
-      backdrop-filter: blur(14px);
-    }
-
-    /* Mobile layout */
-    @media (max-width: 820px) {
-      .main {
-        grid-template-columns: 1fr;
-        padding: 0.85rem 0.85rem 2rem;
-      }
-      .sidebar {
-        position: static;
-        order: 2;
-      }
-      .logo-sub { display: none; }
-      .topbar, .zones-bar, .zone-desc-bar {
-        padding-left: 0.85rem;
-        padding-right: 0.85rem;
-      }
-      body {
-        background-attachment: scroll;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .zone-tab { padding: 0.55rem 0.7rem; font-size: 0.75rem; }
-    }
-  </style>
+/* responsive */
+@media (max-width: 520px) {
+  .nav-links { display: none; }
+  .hero { padding: 3.5rem 1.25rem 2rem; }
+  .section { padding: 2rem 1.25rem; }
+}
+</style>
 </head>
 <body>
-  <h2 class="sr-only">Campfire Chats — interactive community forum prototype with five zones and sigil picker</h2>
 
-  <div class="app">
-    <div class="topbar">
-      <div class="logo">
-        <i class="ti ti-campfire" style="font-size:20px;color:#e85d04" aria-hidden="true"></i>
-        Campfire Chats
-        <span class="logo-sub">Come gather round — we got plenty of s'mores to share</span>
+<nav>
+  <div class="nav-logo">🔥 Campfire Chats <span>campfirechats.group</span></div>
+  <div class="nav-links">
+    <a href="#zones">Zones</a>
+    <a href="#agreements">Agreements</a>
+    <a href="#sigils">Sigils</a>
+  </div>
+  <a href="#join" class="nav-join">Join the fire</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="fire-wrap" aria-hidden="true">
+<pre class="f3">    )  )  (
+   (  ( )  )
+    )  <span class="f2">🔥</span>  (
+  <span class="f2">~~~~~~~~~~~~~</span>
+ <span class="f3">░░░░░░░░░░░░░</span></pre>
+  </div>
+
+  <h1>A place to gather,<br>not perform.</h1>
+  <p class="tagline">
+    Campfire Chats is a creative forum for people who want to share ideas, vent real feelings, and grow alongside others — without the algorithm deciding what matters.
+  </p>
+  <div class="hero-actions">
+    <a href="#join" class="btn-primary">Pull up a log</a>
+    <a href="#zones" class="btn-ghost">See the zones</a>
+  </div>
+</section>
+
+<!-- ZONES -->
+<section class="section" id="zones">
+  <p class="section-label">Where the fire spreads</p>
+  <div class="zones">
+
+    <div class="zone">
+      <div class="zone-ember" style="background:#e85d04;box-shadow:0 0 6px #e85d04"></div>
+      <div class="zone-body">
+        <span class="zone-name">The Clearing</span>
+        <span class="zone-desc">General chit-chat. What's going on in your world. Good finds, random thoughts, the stuff that doesn't fit anywhere else.</span>
       </div>
-      <div class="user-chip">
-        <div class="avatar">W</div>
-        <span>Wes</span>
+      <span class="zone-count">open</span>
+    </div>
+
+    <div class="zone">
+      <div class="zone-ember" style="background:#9333ea;box-shadow:0 0 6px #9333ea"></div>
+      <div class="zone-body">
+        <span class="zone-name">The Workshop</span>
+        <span class="zone-desc">Creative writing, art, music, ideas looking for feedback. Bring something unfinished. Bring something weird. Bring something you made at 2am.</span>
+      </div>
+      <span class="zone-count">open</span>
+    </div>
+
+    <div class="zone">
+      <div class="zone-ember" style="background:#e24b4a;box-shadow:0 0 6px #e24b4a"></div>
+      <div class="zone-body">
+        <span class="zone-name">Rant & Rave</span>
+        <span class="zone-desc">Unencumbered venting. What really grinds your gears. Phantom poops that stink to high heaven. No judgment, just the fire listening.</span>
+      </div>
+      <span class="zone-count">open</span>
+    </div>
+
+    <div class="zone">
+      <div class="zone-ember" style="background:#0ea5e9;box-shadow:0 0 6px #0ea5e9"></div>
+      <div class="zone-body">
+        <span class="zone-name">The Seedbank</span>
+        <span class="zone-desc">Ideas that need soil. Projects looking for collaborators. Things you want to build but haven't started. Somebody around this fire knows how.</span>
+      </div>
+      <span class="zone-count">open</span>
+    </div>
+
+    <div class="zone">
+      <div class="zone-ember" style="background:#1d9e75;box-shadow:0 0 6px #1d9e75"></div>
+      <div class="zone-body">
+        <span class="zone-name">The Junior Campfire</span>
+        <span class="zone-desc">A family-safe zone for younger members. Same warmth, same respect — with extra care. Under-13 accounts land here by default.</span>
+      </div>
+      <span class="zone-count">moderated</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOUR AGREEMENTS -->
+<section class="section" id="agreements">
+  <div class="agreements">
+    <h2>The Four Agreements</h2>
+    <p class="sub">These aren't rules enforced by moderators. They're the culture of this fire.</p>
+
+    <div class="agreement">
+      <div class="ag-num">1</div>
+      <div class="ag-body">
+        <div class="ag-title">Be impeccable with your word</div>
+        <div class="ag-desc">Say what you mean. No poison, no gossip. Words spoken at this fire carry weight — use them to lift, not to cut.</div>
       </div>
     </div>
 
-    <div class="zones-bar" id="zonesBar">
-      <div class="zone-tab active" data-zone="0" onclick="switchZone(0)"><i class="ti ti-campfire" aria-hidden="true"></i> The main fire</div>
-      <div class="zone-tab z2" data-zone="1" onclick="switchZone(1)"><i class="ti ti-sword" aria-hidden="true"></i> Thunderdome</div>
-      <div class="zone-tab z3" data-zone="2" onclick="switchZone(2)"><i class="ti ti-feather" aria-hidden="true"></i> Storytellers' circle</div>
-      <div class="zone-tab z4" data-zone="3" onclick="switchZone(3)"><i class="ti ti-star" aria-hidden="true"></i> Kindling pit</div>
-      <div class="zone-tab z5" data-zone="4" onclick="switchZone(4)"><i class="ti ti-moon" aria-hidden="true"></i> Deeper nights</div>
-    </div>
-
-    <div class="zone-desc-bar" id="zoneDesc">
-      <i class="ti ti-campfire" style="color:#e85d04" aria-hidden="true"></i>
-      <span>General communal space — all ages, all minds. Goofy, deep, weird, warm.</span>
-    </div>
-
-    <div class="main">
-      <div class="feed">
-        <div class="composer">
-          <div class="composer-top">
-            <div class="avatar" style="flex-shrink:0">W</div>
-            <textarea id="postText" placeholder="Drop something on the fire..." oninput="updateCount()"></textarea>
-          </div>
-          <div class="sigil-row" id="sigilRow"></div>
-          <div class="composer-footer">
-            <span class="char-count" id="charCount">0 / 500</span>
-            <button class="post-btn" id="postBtn" onclick="submitPost()" disabled>Add to the fire</button>
-          </div>
-        </div>
-        <div id="feed"></div>
+    <div class="agreement">
+      <div class="ag-num">2</div>
+      <div class="ag-body">
+        <div class="ag-title">Don't take anything personally</div>
+        <div class="ag-desc">What others say is a reflection of their world, not yours. The fire isn't a stage for ego — it's a circle.</div>
       </div>
+    </div>
 
-      <div class="sidebar">
-        <div class="side-card">
-          <div class="side-title">The four agreements</div>
-          <div class="agreement"><span class="ag-n">I</span><span>Be impeccable with your word</span></div>
-          <div class="agreement"><span class="ag-n">II</span><span>Don't take anything personally</span></div>
-          <div class="agreement"><span class="ag-n">III</span><span>Don't make assumptions</span></div>
-          <div class="agreement"><span class="ag-n">IV</span><span>Always do your best</span></div>
-        </div>
-        <div class="side-card">
-          <div class="side-title">Around the fire</div>
-          <div class="fire-stat"><span class="fire-stat-label">Gathered tonight</span><span class="fire-stat-val" id="statMembers">247</span></div>
-          <div class="fire-stat"><span class="fire-stat-label">Posts this week</span><span class="fire-stat-val" id="statPosts">0</span></div>
-          <div class="fire-stat"><span class="fire-stat-label">S'mores shared</span><span class="fire-stat-val" id="statSmores">0</span></div>
-          <div class="fire-stat"><span class="fire-stat-label">Launch date</span><span class="fire-stat-val" style="color:#9333ea">July 8</span></div>
-        </div>
-        <div class="side-card">
-          <div class="side-title">Sigil guide</div>
-          <div id="sigilGuide"></div>
-        </div>
+    <div class="agreement">
+      <div class="ag-num">3</div>
+      <div class="ag-body">
+        <div class="ag-title">Don't make assumptions</div>
+        <div class="ag-desc">Ask. Clarify. Listen before you respond. The story you tell yourself about someone else's post is almost never the whole truth.</div>
+      </div>
+    </div>
+
+    <div class="agreement">
+      <div class="ag-num">4</div>
+      <div class="ag-body">
+        <div class="ag-title">Always do your best</div>
+        <div class="ag-desc">Your best changes day to day. That's fine. Show up as you are. This fire doesn't require a performance.</div>
       </div>
     </div>
   </div>
+</section>
 
-  <script>
-    const SIGILS = [
-      { id: 'rage', icon: 'ti-flame', label: 'Rage', desc: 'Hot take', color: '#e24b4a' },
-      { id: 'ponder', icon: 'ti-brain', label: 'Pondering', desc: 'Still cooking', color: '#378add' },
-      { id: 'goofy', icon: 'ti-mood-happy', label: 'Goofy', desc: "Don't read deep", color: '#1d9e75' },
-      { id: 'idea', icon: 'ti-bulb', label: 'Intellectual', desc: 'Big idea', color: '#9333ea' },
-      { id: 'story', icon: 'ti-book', label: 'Trip story', desc: 'You had to be there', color: '#ba7517' },
-      { id: 'gears', icon: 'ti-alert-triangle', label: 'Grinds gears', desc: 'Frustration', color: '#e85d04' },
-      { id: 'discovery', icon: 'ti-sparkles', label: 'Discovery', desc: 'Just found this', color: '#0ea5e9' },
-      { id: 'heart', icon: 'ti-heart', label: 'Heart', desc: 'Soft & sincere', color: '#db2777' }
-    ];
+<!-- SIGILS -->
+<section class="section" id="sigils">
+  <p class="section-label">The Sigil system</p>
+  <p style="font-size:0.85rem;color:var(--muted);margin-bottom:1.25rem;max-width:50ch">
+    Sigils aren't badges you buy. They're marks you earn by showing up, contributing, and keeping the agreements. They evolve as you do.
+  </p>
+  <div class="sigils-grid">
+    <div class="sigil-card">
+      <div class="sigil-icon">🌱</div>
+      <span class="sigil-name">Sprout</span>
+      <span class="sigil-how">Just arrived</span>
+    </div>
+    <div class="sigil-card">
+      <div class="sigil-icon">🔥</div>
+      <span class="sigil-name">Ember</span>
+      <span class="sigil-how">First 10 posts</span>
+    </div>
+    <div class="sigil-card">
+      <div class="sigil-icon">🪵</div>
+      <span class="sigil-name">Kindling</span>
+      <span class="sigil-how">30 days active</span>
+    </div>
+    <div class="sigil-card">
+      <div class="sigil-icon">🌙</div>
+      <span class="sigil-name">Night Owl</span>
+      <span class="sigil-how">Late fire keeper</span>
+    </div>
+    <div class="sigil-card">
+      <div class="sigil-icon">🎭</div>
+      <span class="sigil-name">Storyteller</span>
+      <span class="sigil-how">3 Workshop posts</span>
+    </div>
+    <div class="sigil-card">
+      <div class="sigil-icon">🌊</div>
+      <span class="sigil-name">Deep Water</span>
+      <span class="sigil-how">Helped a stranger</span>
+    </div>
+    <div class="sigil-card">
+      <div class="sigil-icon">🌿</div>
+      <span class="sigil-name">Grove</span>
+      <span class="sigil-how">1 year at the fire</span>
+    </div>
+    <div class="sigil-card">
+      <div class="sigil-icon">✨</div>
+      <span class="sigil-name">Luminary</span>
+      <span class="sigil-how">Community-granted</span>
+    </div>
+  </div>
+</section>
 
-    const ZONES = [
-      { name: 'The main fire', icon: 'ti-campfire', color: '#e85d04', desc: 'General communal space — all ages, all minds. Goofy, deep, weird, warm.' },
-      { name: 'Thunderdome', icon: 'ti-sword', color: '#e24b4a', desc: 'Debate arena. Bring receipts, leave egos at the edge of the circle.' },
-      { name: "Storytellers' circle", icon: 'ti-feather', color: '#9333ea', desc: 'Long-form tales, trip reports, and the stories that need room to breathe.' },
-      { name: 'Kindling pit', icon: 'ti-star', color: '#0ea5e9', desc: 'Questions, recommendations, and sparks for new ideas.' },
-      { name: 'Deeper nights', icon: 'ti-moon', color: '#1d9e75', desc: 'Late-night vulnerability. Soft voices, honest hearts.' }
-    ];
+<!-- PREVIEW POSTS -->
+<section class="section">
+  <p class="section-label">Around the fire right now</p>
+  <div class="posts">
 
-    let currentZone = 0;
-    let selectedSigil = null;
-    let posts = [];
-    let nextId = 1;
-    let totalPosts = 0;
-    let totalSmores = 0;
-
-    function buildSigilRow() {
-      const row = document.getElementById('sigilRow');
-      row.innerHTML = SIGILS.map(s =>
-        `<button class="sigil-btn" data-id="${s.id}" onclick="pickSigil('${s.id}')" title="${s.desc}">
-          <i class="ti ${s.icon}" style="font-size:13px" aria-hidden="true"></i>${s.label}
-        </button>`
-      ).join('');
-    }
-
-    function buildSigilGuide() {
-      const g = document.getElementById('sigilGuide');
-      g.innerHTML = SIGILS.map(s =>
-        `<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:0.75rem;color:var(--color-text-secondary)">
-          <span style="display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:12px;background:${s.color}22;border:0.5px solid ${s.color}55;color:${s.color};font-size:0.7rem">
-            <i class="ti ${s.icon}" style="font-size:11px" aria-hidden="true"></i>${s.label}
-          </span>
-          <span style="color:var(--color-text-tertiary)">${s.desc}</span>
-        </div>`
-      ).join('');
-    }
-
-    function pickSigil(id) {
-      selectedSigil = selectedSigil === id ? null : id;
-      document.querySelectorAll('.sigil-btn').forEach(b => {
-        b.classList.toggle('picked', b.dataset.id === selectedSigil);
-      });
-      updateCount();
-    }
-
-    function updateCount() {
-      const t = document.getElementById('postText').value;
-      document.getElementById('charCount').textContent = `${t.length} / 500`;
-      document.getElementById('postBtn').disabled = t.trim().length === 0 || t.length > 500;
-    }
-
-    function sigilChip(sigilId, size) {
-      if (!sigilId) return '';
-      const s = SIGILS.find(x => x.id === sigilId);
-      if (!s) return '';
-      return `<span class="post-sigil" style="background:${s.color}22;color:${s.color};border:0.5px solid ${s.color}40">
-        <i class="ti ${s.icon}" style="font-size:${size || 11}px;vertical-align:-1px;margin-right:3px" aria-hidden="true"></i>${s.label}
-      </span>`;
-    }
-
-    function submitPost() {
-      const text = document.getElementById('postText').value.trim();
-      if (!text || text.length > 500) return;
-      posts.unshift({
-        id: nextId++,
-        zone: currentZone,
-        user: 'Wes',
-        initials: 'W',
-        color: '#e85d04',
-        text,
-        sigil: selectedSigil,
-        time: 'just now',
-        sparks: 0,
-        quips: [],
-        showQuipInput: false
-      });
-      totalPosts++;
-      totalSmores++;
-      document.getElementById('statPosts').textContent = totalPosts;
-      document.getElementById('statSmores').textContent = totalSmores;
-      document.getElementById('postText').value = '';
-      selectedSigil = null;
-      document.querySelectorAll('.sigil-btn').forEach(b => b.classList.remove('picked'));
-      updateCount();
-      renderFeed();
-    }
-
-    function spark(id) {
-      const p = posts.find(x => x.id === id);
-      if (p) { p.sparks++; renderFeed(); }
-    }
-
-    function toggleQuipInput(id) {
-      const p = posts.find(x => x.id === id);
-      if (p) { p.showQuipInput = !p.showQuipInput; renderFeed(); }
-    }
-
-    function addQuip(id) {
-      const input = document.getElementById('qi-' + id);
-      if (!input || !input.value.trim()) return;
-      const p = posts.find(x => x.id === id);
-      if (p) {
-        p.quips.push({ user: 'Wes', initials: 'W', color: '#e85d04', text: input.value.trim() });
-        p.showQuipInput = false;
-        totalSmores++;
-        document.getElementById('statSmores').textContent = totalSmores;
-        renderFeed();
-      }
-    }
-
-    function renderFeed() {
-      const feed = document.getElementById('feed');
-      const visible = posts.filter(p => p.zone === currentZone);
-      if (!visible.length) {
-        feed.innerHTML = `<div class="empty-state">
-          <i class="ti ti-campfire" style="font-size:28px;display:block;margin-bottom:10px;color:#e85d04" aria-hidden="true"></i>
-          No posts yet in this zone.<br>Be the first to light it up.
-        </div>`;
-        return;
-      }
-      feed.innerHTML = visible.map(p => `
-        <div class="post-card">
-          <div class="post-header">
-            <div class="post-avatar" style="background:${p.color}">${p.initials}</div>
-            <div class="post-meta">
-              <div class="post-name">${p.user} ${sigilChip(p.sigil)}</div>
-              <div class="post-time">${p.time}</div>
-            </div>
-          </div>
-          <div class="post-body">${p.text}</div>
-          <div class="post-actions">
-            <button class="react-btn ${p.sparks > 0 ? 'lit' : ''}" onclick="spark(${p.id})">
-              <i class="ti ti-flame" style="font-size:14px" aria-hidden="true"></i>${p.sparks} sparks
-            </button>
-            <button class="quip-btn" onclick="toggleQuipInput(${p.id})">
-              <i class="ti ti-message" style="font-size:14px;vertical-align:-2px;margin-right:4px" aria-hidden="true"></i>quip
-            </button>
-          </div>
-          ${p.quips.length || p.showQuipInput ? `<div class="quips">
-            ${p.quips.map(q => `<div class="quip">
-              <div class="quip-av" style="background:${q.color}">${q.initials}</div>
-              <div class="quip-body"><strong>${q.user}</strong> ${q.text}</div>
-            </div>`).join('')}
-            ${p.showQuipInput ? `<div class="quip-input-row">
-              <input id="qi-${p.id}" placeholder="Drop a quip..." onkeydown="if(event.key==='Enter')addQuip(${p.id})">
-              <button onclick="addQuip(${p.id})">Send</button>
-            </div>` : ''}
-          </div>` : ''}
+    <div class="post-card">
+      <div class="post-top">
+        <div class="post-av" style="background:#9333ea">Z</div>
+        <div>
+          <div class="post-name">Zariel</div>
+          <div class="post-zone">The Workshop</div>
         </div>
-      `).join('');
-    }
+        <div class="post-badge">🎭 Storyteller</div>
+      </div>
+      <div class="post-body">
+        "I've been writing the same character for three years and I think she just told me something I needed to hear. Is that weird? Do your characters talk back to you?"
+      </div>
+      <div class="post-foot">
+        <button class="post-react">🔥 14</button>
+        <button class="post-react">💬 7 replies</button>
+      </div>
+    </div>
 
-    function switchZone(i) {
-      currentZone = i;
-      document.querySelectorAll('.zone-tab').forEach((t, idx) => {
-        t.classList.toggle('active', idx === i);
-      });
-      const z = ZONES[i];
-      const desc = document.getElementById('zoneDesc');
-      desc.innerHTML = `<i class="ti ${z.icon}" style="color:${z.color}" aria-hidden="true"></i><span>${z.desc}</span>`;
-      renderFeed();
-    }
+    <div class="post-card">
+      <div class="post-top">
+        <div class="post-av" style="background:#e24b4a">M</div>
+        <div>
+          <div class="post-name">mosswood</div>
+          <div class="post-zone">Rant & Rave</div>
+        </div>
+        <div class="post-badge">🪵 Kindling</div>
+      </div>
+      <div class="post-body">
+        "Gas station bathroom. One stall. Someone before me had clearly eaten an entire Taco Bell menu and then vanished like a ghost. No sign of them. Just the evidence. I'm still not okay."
+      </div>
+      <div class="post-foot">
+        <button class="post-react">💀 31</button>
+        <button class="post-react">💬 12 replies</button>
+      </div>
+    </div>
 
-    document.getElementById('statPosts').textContent = totalPosts;
-    document.getElementById('statSmores').textContent = totalSmores;
-    buildSigilRow();
-    buildSigilGuide();
-    renderFeed();
-  </script>
+    <div class="post-card">
+      <div class="post-top">
+        <div class="post-av" style="background:#1d9e75">R</div>
+        <div>
+          <div class="post-name">river_keeps_running</div>
+          <div class="post-zone">The Seedbank</div>
+        </div>
+        <div class="post-badge">🌊 Deep Water</div>
+      </div>
+      <div class="post-body">
+        "Thinking about building a small app that connects indie musicians with local event organizers — not Spotify, not TicketMaster, just a simple matchmaker. Anyone done anything like this? What broke first?"
+      </div>
+      <div class="post-foot">
+        <button class="post-react">🌱 8</button>
+        <button class="post-react">💬 4 replies</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section" id="join">
+  <div class="cta-block">
+    <h2>The fire's already going.</h2>
+    <p>No algorithm. No ads. No performance required. Just people, ideas, and a little heat.</p>
+    <a href="#" class="btn-primary">Create your account</a>
+  </div>
+</section>
+
+<footer>
+  <p style="margin-bottom:0.4rem">🔥 Campfire Chats — campfirechats.group</p>
+  <p><a href="#">The Four Agreements</a> · <a href="#">Safety</a> · <a href="#">Junior Campfire</a> · <a href="#">Contact</a></p>
+</footer>
+
 </body>
 </html>
