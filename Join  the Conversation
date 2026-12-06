@@ -1,0 +1,9 @@
+<section id="join">
+  <h2>🔥 Join the Campfire</h2>
+
+  <input type="text" placeholder="Display Name" />
+  <input type="email" placeholder="Email" />
+  <input type="password" placeholder="Password" />
+
+  <button>Create Account</button>
+</section>
