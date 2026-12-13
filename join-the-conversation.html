@@ -34,10 +34,18 @@ Pull up a log and join the campfire.
     <br><br>
 <input id="email" type="email" placeholder="Email">
     <br><br>
-<input id="password" 
-    <br><br>
-    type="password" placeholder="Password">
-    <br><br>
+
+<script>function togglePassword(id) {
+    const field = document.getElementById(id);
+
+    field.type =
+        field.type === 'password'
+        ? 'text'
+        : 'password';
+}
+<input id="password"
+       type="password"
+       placeholder="Password">
 
 <button
     type="button"
@@ -54,15 +62,6 @@ Pull up a log and join the campfire.
     onclick="togglePassword('confirmPassword')">
 👁
 </button>
-<script>function togglePassword(id) {
-    const field = document.getElementById(id);
-
-    field.type =
-        field.type === 'password'
-        ? 'text'
-        : 'password';
-}
-
 </script>
 }
 </form>
