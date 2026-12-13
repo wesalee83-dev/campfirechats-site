@@ -30,15 +30,20 @@ Pull up a log and join the campfire.
 <form id="signup-form">
 
 <input id="displayName" type="text" placeholder="Display Name">
-<br><br>
+
+    <br><br>
 <input id="email" type="email" placeholder="Email">
-<br><br>
+
+    <br><br>
 <input id="password" type="password" placeholder="Password">
-<button type="button">👁</button>
-<input id="confirmPassword" type="password" 
-    placeholder="Confirm Password">
-<button type="button">👁</button>
-function togglePassword(id) {
+
+    <button type="button">👁</button>
+
+    <input id="confirmPassword" type="password" placeholder="Confirm Password">
+
+    <button type="button">👁</button>
+
+     function togglePassword(id) {
     const field = document.getElementById(id);
 
     field.type =
