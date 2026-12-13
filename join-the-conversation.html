@@ -35,15 +35,16 @@ Pull up a log and join the campfire.
 <input id="email" type="email" placeholder="Email">
 
     <br><br>
-<input id="password" type="password" placeholder="Password">
+
+        <script>
+            <input id="password" type="password" placeholder="Password">
 
     <button type="button">👁</button>
 
     <input id="confirmPassword" type="password" placeholder="Confirm Password">
 
     <button type="button">👁</button>
-
-     function togglePassword(id) {
+function togglePassword(id) {
     const field = document.getElementById(id);
 
     field.type =
@@ -57,6 +58,7 @@ Pull up a log and join the campfire.
         : 'password';
 }
         : 'password';
+    </script>
 }
 </form>
 
