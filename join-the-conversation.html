@@ -42,7 +42,14 @@ Pull up a log and join the campfire.
 <input id="confirmPassword" type="password" placeholder="Confirm Password">
 
 <button type="button">👁</button>
+function togglePassword(id) {
+    const field = document.getElementById(id);
 
+    field.type =
+        field.type === 'password'
+        ? 'text'
+        : 'password';
+}
 </form>
 
 </div>
