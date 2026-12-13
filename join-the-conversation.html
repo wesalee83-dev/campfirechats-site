@@ -33,19 +33,23 @@ Pull up a log and join the campfire.
 
     <br><br>
 <input id="email" type="email" placeholder="Email">
+<input id="password" type="password" placeholder="Password">
 
-    <br><br>
+<button
+    type="button"
+    onclick="togglePassword('password')">
+👁
+</button>
 
-        <script>
-            <input id="password" type="password" placeholder="Password">
+<input id="confirmPassword"
+       type="password"
+       placeholder="Confirm Password">
 
-    <button type="button">👁</button>
-
-    <input id="confirmPassword" type="password" placeholder="Confirm Password">
-
-    <button type="button">👁</button>
-<script>
-
+<button
+    type="button"
+    onclick="togglePassword('confirmPassword')">
+👁
+</button>
 function togglePassword(id) {
     const field = document.getElementById(id);
 
