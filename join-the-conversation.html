@@ -31,23 +31,28 @@ Pull up a log and join the campfire.
 
 <input id="displayName" type="text" placeholder="Display Name">
 <br><br>
-
 <input id="email" type="email" placeholder="Email">
 <br><br>
-
 <input id="password" type="password" placeholder="Password">
-
 <button type="button">👁</button>
+<input id="confirmPassword" type="password" 
+    placeholder="Confirm Password">
 
-<input id="confirmPassword" type="password" placeholder="Confirm Password">
+    <button type="button">👁</button>
 
-<button type="button">👁</button>
-function togglePassword(id) {
+    function togglePassword(id) {
+    const field = document.getElementById(id);
+
+    field.type =
+        field.type === 'password'
+        ? 'text'function togglePassword(id) {
     const field = document.getElementById(id);
 
     field.type =
         field.type === 'password'
         ? 'text'
+        : 'password';
+}
         : 'password';
 }
 </form>
