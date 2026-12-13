@@ -27,26 +27,50 @@
 Pull up a log and join the campfire.
 </p>
 
-<form>
-    <input type="text" placeholder="Display Name">
-    <br><br>
+<form id="signup-form">
 
-    <input type="email" placeholder="Email">
-    <br><br>
+<input id="displayName" type="text" placeholder="Display Name">
+<br><br>
 
-    <input type="password" placeholder="Password">
-    <br><br>
+<input id="email" type="email" placeholder="Email">
+<br><br>
 
-    <input type="password" placeholder="Confirm Password">
-    <br><br>
+<input id="password" type="password" placeholder="Password">
+<br><br>
 
-    <button class="button">
-        Create Account
-    </button>
+<input id="confirmPassword" type="password" placeholder="Confirm Password">
+<br><br>
+
+<button class="button" type="submit">
+    Create Account
+</button>
+
 </form>
 
 </div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+ 
+<script>
+ 
+const supabase = window.supabase.createClient(
+    "https://uczcazlvzfelspiuokhu.supabase.co",
+    "sb_publishable__oiQkM5u5pWKFcMiVmP0Cw_pA2JtzNw"
+);
+ 
+document.getElementById('signup-form')
+.addEventListener('submit', async function(e){
+ 
+    e.preventDefault();
+<script>
 
+const supabase = window.supabase.createClient(
+    "https://uczcazlvzfelspiuokhu.supabase.co",
+    "sb_publishable__oiQkM5u5pWKFcMiVmP0Cw_pA2JtzNw"
+);
+
+console.log("Supabase connected");
+
+</script>
 </body>
 
 </html>
