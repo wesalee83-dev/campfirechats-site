@@ -62,15 +62,14 @@ p{
     border-radius:6px;
 }
 
-.nav{
-    margin-bottom:2rem;
-}
-
-.nav a{
-    color:var(--amber);
-    text-decoration:none;
-    margin-right:1rem;
-}
+    .nav{                         ← lines 65-67 in your screenshot: edit this one
+      margin-bottom:2rem;
+      display:flex;               ← add
+      align-items:center;         ← add
+    }
+    .nav-right{                   ← add this whole new rule right under it
+      margin-left:auto;
+    }
 
 </style>
 
