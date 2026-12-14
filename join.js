@@ -33,8 +33,10 @@ document.getElementById('signup-form').addEventListener('submit', async (e) => {
   const { error } = await db.auth.signUp({
     email,
     password,
-    options: { data: { display_name: displayName } }
-  });
+    options: {
+  data: { display_name: displayName },
+  emailRedirectTo: "https://campfirechats.group/index.html"
+}
 
   msg.textContent = error ? error.message : "Check your email to confirm your account 🔥";
 });
