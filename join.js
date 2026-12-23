@@ -34,9 +34,12 @@ document.getElementById('signup-form').addEventListener('submit', async (e) => {
     email,
     password,
     options: {
-  data: { display_name: displayName },
-  emailRedirectTo: "https://campfirechats.group/index.html"
-}
+      data: { display_name: displayName },
+      emailRedirectTo: "https://campfirechats.group/index.html"
+    }
+  });
 
-  msg.textContent = error ? error.message : "Check your email to confirm your account 🔥";
+  msg.textContent = error
+    ? error.message
+    : "Check your email to confirm your account 🔥";
 });
