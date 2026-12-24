@@ -1,8 +1,7 @@
 // --- Supabase connection ---
-const { createClient } = window.supabase;
 const db = createClient(
-  "https://uczcazlvzfelspiuokhu.supabase.co",
-  "sb_publishable__oiQkM5u5pWKFcMiVmP0Cw_pA2JtzNw"
+  "https://hshyqacczyrihbfviwhn.supabase.co",
+  "sb_publishable_Nyx_U3bIoFoggwy9Xd2VRA_7TLutCR4"
 );
 
 // --- Show / Hide buttons (works for any button with data-target) ---
