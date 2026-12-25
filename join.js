@@ -1,4 +1,5 @@
 // --- Supabase connection ---
+const { createClient } = window.supabase;
 const db = createClient(
   "https://hshyqacczyrihbfviwhn.supabase.co",
   "sb_publishable_Nyx_U3bIoFoggwy9Xd2VRA_7TLutCR4"
