@@ -24,19 +24,14 @@ function show(p, all) {
   const item = el('li');
   const who = el('strong', p.profiles.display_name + ': ');
   who.style.color = p.profiles.flame_color;
-  item.append(who, p.body);
-  if (replies && !p.parent_id) {
-    const thread = el('ul');
-    thread.append(...all.filter(r => r.parent_id === p.id).reverse().map(r => show(r, all)));
-    const button = el('button', 'Reply');
-    button.onclick = async () => {
-      const text = prompt('Your reply:');
-      if (text && text.trim()) send(text, p.id);
-    };
-    item.append(' ', button, thread);
+  item.style.whiteSpace = 'pre-wrap';
+  if (p.body.length > 200) {
+    const more = el('details');
+    more.append(el('summary', p.body.slice(0, 200) + '…'), '…' + p.body.slice(200));
+    item.append(who, more);
+  } else {
+    item.append(who, p.body);
   }
-  return item;
-}
 
 async function load() {
   const { data, error } = await db.from('posts')
