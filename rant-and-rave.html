@@ -37,9 +37,14 @@ and tell ridiculous stories.
 • Mystery smell nobody will admit to.
 </p>
 
-<a href="#" class="button">
-Vent
-</a>
+<form id="post-form">
+  <textarea id="post-body" rows="2" maxlength="280" required placeholder="Blurt it..." style="width:100%; box-sizing:border-box;"></textarea>
+  <button type="submit">Vent</button>
+  <p id="post-msg"></p>
+</form>
+<ul id="posts"></ul>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="fire.js" data-fire="rant"></script>
 
 </div>
 
