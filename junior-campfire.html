@@ -105,9 +105,15 @@ Print this message, hold it up to a mirror,
 and discover what it says.
 </p>
 
-<a href="#" class="button">
-Start A Conversation
-</a>
+<form id="post-form">
+  <textarea id="post-body" rows="4" maxlength="5280" required style="width:100%; box-sizing:border-box;"></textarea>
+  <button type="submit">Post</button>
+  <p id="post-msg"></p>
+</form>
+<ul id="posts"></ul>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="fire.js" data-fire="junior"></script>
+
 
 </div>
 

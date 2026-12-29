@@ -1,0 +1,387 @@
+diff --git a/CNAME b/CNAME
+index 9fccd07..c05efe0 100644
+--- a/CNAME
++++ b/CNAME
+@@ -1,5 +1 @@
+ campfirechats.group
+-<meta property="og:title" content="Campfire Chats">
+-<meta property="og:description" content="Come gather round — we got plenty of s'mores to share">
+-<meta property="og:image" content="https://campfirechats.group/campfire-preview.jpg">
+-<meta property="og:url" content="https://campfirechats.group">
+diff --git a/README.md b/README.md
+index d6c983a..a43d772 100644
+--- a/README.md
++++ b/README.md
+@@ -18,8 +18,10 @@ Built by **wespc** / [Chaotic Gremlinz](https://github.com/wesalee83-dev)
+ 
+ ```
+ campfirechats-site/
+-├── index.html        ← the whole landing page, self-contained
+-└── README.md
++├── *.html            ← landing, zones, join, log in
++├── styles.css
++├── join.js, login.js ← Supabase auth
++└── CNAME
+ ```
+ 
+ No build step. No framework. Just HTML.
+@@ -32,7 +34,6 @@ No build step. No framework. Just HTML.
+ - 🎭 **The Workshop** — creative writing, art, ideas
+ - ❤️‍🔥 **Rant & Rave** — unencumbered venting
+ - 🌱 **The Seedbank** — ideas looking for collaborators
+-- 🌿 **The Junior Campfire** — family-safe, moderated
+ 
+ ---
+ 
+@@ -49,7 +50,7 @@ This community runs on Don Miguel Ruiz's Four Agreements as its actual culture,
+ 
+ ## Deploying
+ 
+-Hosted on Cloudflare Pages. Any push to `main` deploys automatically.
++Hosted on GitHub Pages. Any push to `main` deploys automatically.
+ 
+ To run locally:
+ ```bash
+diff --git a/index.html b/index.html
+index 5bdc7d0..7dc45f3 100644
+--- a/index.html
++++ b/index.html
+@@ -4,6 +4,9 @@
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Campfire Chats</title>
++  <meta property="og:title" content="Campfire Chats">
++  <meta property="og:description" content="Come gather round — we got plenty of s'mores to share">
++  <meta property="og:url" content="https://campfirechats.group">
+   <link rel="stylesheet" href="styles.css">
+ </head>
+ <body>
+@@ -34,7 +37,6 @@
+     <li><a href="the-workshop.html">The Workshop</a></li>
+     <li><a href="rant-and-rave.html">Rant &amp; Rave</a></li>
+     <li><a href="seedbank.html">The Seedbank</a></li>
+-    <li><a href="junior-campfire.html">Junior Campfire</a></li>
+   </ul>
+ 
+   <p><a href="join-the-conversation.html">Join the Conversation</a></p>
+diff --git a/join.js b/join.js
+index 99fd66f..daab465 100644
+--- a/join.js
++++ b/join.js
+@@ -36,7 +36,8 @@ document.getElementById('signup-form').addEventListener('submit', async (e) => {
+     options: {
+   data: { display_name: displayName },
+   emailRedirectTo: "https://campfirechats.group/index.html"
+-}
++    }
++  });
+ 
+   msg.textContent = error ? error.message : "Check your email to confirm your account 🔥";
+ });
+diff --git a/junior-campfire.html b/junior-campfire.html
+deleted file mode 100644
+index a7d7b4c..0000000
+--- a/junior-campfire.html
++++ /dev/null
+@@ -1,120 +0,0 @@
+-<!DOCTYPE html>
+-<html lang="en">
+-
+-<head>
+-<meta charset="UTF-8">
+-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+-
+-<title>Junior Campfire | Campfire Chats</title>
+-
+-<style>
+-
+-:root{
+-    --ember:#e85d04;
+-    --amber:#f59e0b;
+-    --coal:#0f0d0b;
+-    --ash:#1c1915;
+-    --smoke:#2e2a26;
+-    --warm:#a89070;
+-    --text:#e8ddd0;
+-    --muted:#7a6e62;
+-}
+-
+-body{
+-    background:var(--coal);
+-    color:var(--text);
+-    font-family:system-ui,sans-serif;
+-    max-width:900px;
+-    margin:auto;
+-    padding:2rem;
+-}
+-
+-h1{
+-    color:var(--amber);
+-    margin-bottom:1rem;
+-}
+-
+-p{
+-    line-height:1.6;
+-    color:var(--warm);
+-}
+-
+-.card{
+-    background:var(--ash);
+-    border:1px solid var(--smoke);
+-    border-radius:8px;
+-    padding:1rem;
+-    margin-top:1rem;
+-}
+-
+-.card h2{
+-    color:var(--text);
+-    margin-bottom:.5rem;
+-}
+-
+-.button{
+-    display:inline-block;
+-    margin-top:1rem;
+-    padding:10px 18px;
+-    background:var(--ember);
+-    color:white;
+-    text-decoration:none;
+-    border-radius:6px;
+-}
+-
+-    .nav{                         ← lines 65-67 in your screenshot: edit this one
+-      margin-bottom:2rem;
+-      display:flex;               ← add
+-      align-items:center;         ← add
+-    }
+-    .nav-right{                   ← add this whole new rule right under it
+-      margin-left:auto;
+-    }
+-
+-</style>
+-
+-</head>
+-
+-<body>
+-
+-<div class="nav">
+-    <a href="index.html">🔥 Home</a>
+-    <a href="join-the-conversation.html">Join</a>
+-</div>
+-
+-<h1>🌙 Junior Campfire</h1>
+-
+-<p>
+-A friendly campfire for younger explorers and curious minds.
+-
+-Share stories. Solve riddles. Decode mirror messages.
+-Discover printable puzzles and build collaborative adventures
+-with other campers.
+-
+-Pull up a stump and tell a story.
+-</p>
+-
+-<div class="card">
+-
+-<h2>Mirror Message #1</h2>
+-
+-<p>
+-ɘɿiʇ ɘʜƚ oƚ ɘmoɔlɘW
+-
+-Print this message, hold it up to a mirror,
+-and discover what it says.
+-</p>
+-
+-<a href="#" class="button">
+-Start A Conversation
+-</a>
+-
+-</div>
+-
+-</body>
+-
+-</html>
+-Mirror Message #1
+-Story Prompt #1
+-Draw This Creature
+-Continue This Tale
+diff --git a/rant-and-rave.html b/rant-and-rave.html
+index e951e80..861bf14 100644
+--- a/rant-and-rave.html
++++ b/rant-and-rave.html
+@@ -1,23 +1,17 @@
+ <!DOCTYPE html>
+ <html lang="en">
+-
+ <head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+-
+-<title>Rant & Rave | Campfire Chats</title>
+-
++<title>Rant &amp; Rave | Campfire Chats</title>
+ <link rel="stylesheet" href="styles.css">
+ 
+ </head>
+-
+ <body>
+-
+ <div class="nav">
+-    <a href="index.html">🔥 Home</a>
+-    <a href="join-the-conversation.html">Join</a>
++  <a href="index.html">🔥 Home</a>
++  <span class="nav-right"><a href="login.html">Log In</a><a href="join-the-conversation.html">Join</a></span>
+ </div>
+-
+ <h1>💀 Rant & Rave</h1>
+ 
+ <p>
+@@ -36,11 +30,10 @@ and tell ridiculous stories.
+ • Mystery smell nobody will admit to.
+ </p>
+ 
+-<a href="#" class="button">
++<a href="join-the-conversation.html" class="button">
+ Vent
+ </a>
+ 
+ </div>
+-
+ </body>
+ </html>
+diff --git a/seedbank.html b/seedbank.html
+index 650d874..85bb98b 100644
+--- a/seedbank.html
++++ b/seedbank.html
+@@ -1,5 +1,10 @@
++<!DOCTYPE html>
++<html lang="en">
++<head>
++<meta charset="UTF-8">
++<meta name="viewport" content="width=device-width, initial-scale=1.0">
++<title>The Seedbank | Campfire Chats</title>
+ <link rel="stylesheet" href="styles.css">
+-
+ <style>
+ :root{
+     --coal:#000000;
+@@ -9,6 +14,12 @@
+     --amber:#66FF66;
+ }
+ </style>
++</head>
++<body>
++<div class="nav">
++  <a href="index.html">🔥 Home</a>
++  <span class="nav-right"><a href="login.html">Log In</a><a href="join-the-conversation.html">Join</a></span>
++</div>
+ <h1>🌱 The Seedbank</h1>
+ 
+ <p>
+@@ -32,8 +43,10 @@ What's been bouncing around in your head lately?
+ • A strange experiment?
+ </p>
+ 
+-<a href="#" class="button">
++<a href="join-the-conversation.html" class="button">
+ 🌱 Plant A Seed
+ </a>
+ 
+ </div>
++</body>
++</html>
+diff --git a/styles.css b/styles.css
+index 52a7e63..2d97e9e 100644
+--- a/styles.css
++++ b/styles.css
+@@ -131,3 +131,4 @@ a{
+ #form-msg { color: #ffb347; min-height: 1.2em; }
+ .nav { display: flex; align-items: center; }
+ .nav-right { margin-left: auto; }
++.nav-right a:last-child { margin-right: 0; }
+diff --git a/the-clearing.html b/the-clearing.html
+index 59508d1..466ba17 100644
+--- a/the-clearing.html
++++ b/the-clearing.html
+@@ -1,23 +1,17 @@
+ <!DOCTYPE html>
+ <html lang="en">
+-
+ <head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+-
+ <title>The Clearing | Campfire Chats</title>
+-
+ <link rel="stylesheet" href="styles.css">
+ 
+ </head>
+-
+ <body>
+-
+ <div class="nav">
+-    <a href="index.html">🔥 Home</a>
+-    <a href="join-the-conversation.html">Join</a>
++  <a href="index.html">🔥 Home</a>
++  <span class="nav-right"><a href="login.html">Log In</a><a href="join-the-conversation.html">Join</a></span>
+ </div>
+-
+ <h1>🔥 The Clearing</h1>
+ 
+ <p>
+@@ -36,12 +30,10 @@ A conversation starter for the community.
+ Share something interesting you've discovered lately.
+ </p>
+ 
+-<a href="#" class="button">
++<a href="join-the-conversation.html" class="button">
+ Start A Conversation
+ </a>
+ 
+ </div>
+-
+ </body>
+-
+ </html>
+diff --git a/the-workshop.html b/the-workshop.html
+index 60f80ec..1760064 100644
+--- a/the-workshop.html
++++ b/the-workshop.html
+@@ -1,23 +1,17 @@
+ <!DOCTYPE html>
+ <html lang="en">
+-
+ <head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+-
+ <title>The Workshop | Campfire Chats</title>
+-
+ <link rel="stylesheet" href="styles.css">
+ 
+ </head>
+-
+ <body>
+-
+ <div class="nav">
+-    <a href="index.html">🔥 Home</a>
+-    <a href="join-the-conversation.html">Join</a>
++  <a href="index.html">🔥 Home</a>
++  <span class="nav-right"><a href="login.html">Log In</a><a href="join-the-conversation.html">Join</a></span>
+ </div>
+-
+ <h1>🎨 The Workshop</h1>
+ 
+ <p>
+@@ -36,11 +30,10 @@ Feedback.
+ In the digital realm of Mycelia, a strange group gathered around a glowing hearth. One careless change turned the fire into something entirely unexpected...
+ </p>
+ 
+-<a href="#" class="button">
++<a href="join-the-conversation.html" class="button">
+ Share Your Work
+ </a>
+ 
+ </div>
+-
+ </body>
+ </html>

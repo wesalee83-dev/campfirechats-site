@@ -5,9 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>The Clearing | Campfire Chats</title><script src="fire.js" data-fire="clearing" data-replies="yes"></script>
-
-<link rel="stylesheet" href="styles.css">
+<title>The Clearing | Campfire Chats</title><link rel="stylesheet" href="styles.css">
 
 </head>
 
@@ -37,17 +35,16 @@ Questions.
   </p>
 
   <form id="post-form">
-    <textarea id="post-body" rows="4" maxlength="2000" required placeholder="Say something by the fire..." style="width:100%; box-sizing:border-box;"></textarea>
-    <button type="submit">Post</button>
-    <p id="post-msg"></p>
-  </form>
-
-  <ul id="posts"></ul>
-
-</div>
-
+  <textarea id="post-body" rows="4" maxlength="5280" required style="width:100%; box-sizing:border-box;"></textarea>
+  <button type="submit">Post</button>
+  <p id="post-msg"></p>
+</form>
+<ul id="posts"></ul>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="fire.js" data-fire="clearing" data-replies="yes"></script>
+
+
+  </div>
 
 </body>
 

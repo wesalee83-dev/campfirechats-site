@@ -36,9 +36,15 @@ Feedback.
 In the digital realm of Mycelia, a strange group gathered around a glowing hearth. One careless change turned the fire into something entirely unexpected...
 </p>
 
-<a href="#" class="button">
-Share Your Work
-</a>
+<form id="post-form">
+  <textarea id="post-body" rows="4" maxlength="5280" required style="width:100%; box-sizing:border-box;"></textarea>
+  <button type="submit">Post</button>
+  <p id="post-msg"></p>
+</form>
+<ul id="posts"></ul>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="fire.js" data-fire="workshop" data-replies="yes"></script>
+
 
 </div>
 
