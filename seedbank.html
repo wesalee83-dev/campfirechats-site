@@ -32,8 +32,13 @@ What's been bouncing around in your head lately?
 • A strange experiment?
 </p>
 
-<a href="#" class="button">
-🌱 Plant A Seed
-</a>
+<form id="post-form">
+  <textarea id="post-body" rows="8" maxlength="2000" required placeholder="Drop a seed..." style="width:100%; box-sizing:border-box;"></textarea>
+  <button type="submit">Plant it</button>
+  <p id="post-msg"></p>
+</form>
+<ul id="posts" style="white-space: pre-wrap;"></ul>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="fire.js" data-fire="seedbank" data-replies="yes"></script>
 
 </div>
